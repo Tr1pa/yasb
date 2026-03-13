@@ -1,0 +1,538 @@
+watch_stylesheet: true
+watch_config: true
+debug: false
+
+bars:
+  status-bar:
+    enabled: true
+    screens: ['*']
+    class_name: "yasb-bar"
+    animation:
+      enabled: true
+      duration: 400
+    alignment:
+      position: "top"
+      center: true
+    blur_effect:
+      enabled: true
+      acrylic: true
+      dark_mode: true
+      round_corners: false
+      border_color: None
+    window_flags:
+      always_on_top: false
+      windows_app_bar: true
+    dimensions:
+      width: "100%"
+      height: 37
+    padding:
+      top: 0
+      left: 0
+      bottom: 0
+      right: 0
+    widgets:
+      left: 
+        [
+          # "task_view",   # If desired, you can replace the "task_view" and "home" widgets.
+          #"home",
+          #"windows_workspaces", 
+          "taskbar", 
+          "bin",
+          "media",
+        ]
+      center: 
+        [
+          "clock",
+          #"weather",
+        ]
+      right: 
+        [
+          #"systray",
+          "cpu", 
+          "gpu",
+          "memory", 
+          #"traffic", 
+          "volume", 
+          #"microphone", 
+          #"disk", 
+          #"apps", 
+          #"power_menu",
+          "wifi",
+          #"notifications",
+        ]
+
+widgets:
+  notifications:
+    type: "yasb.notifications.NotificationsWidget"
+    options:
+      label: "<span>\udb80\udd78</span> {count}"
+      tooltip: false
+      callbacks:
+        on_left: "toggle_notification"
+        on_right: "do_nothing"
+        on_middle: "do_nothing"
+
+  systray:
+    type: "yasb.systray.SystrayWidget"
+    options:
+      class_name: "systray"
+      label_collapsed: "◀"
+      label_expanded: "▶"
+      label_position: "right" # Can be "left" or "right"
+      icon_size: 16 # Can be any integer between 8 and 64
+      pin_click_modifier: "alt" # Can be "ctrl", "alt" or "shift"
+      show_unpinned: false
+      show_unpinned_button: true
+      show_battery: false
+      show_volume: false
+      show_network: true
+  
+  bin:
+    type: "yasb.recycle_bin.RecycleBinWidget"
+    options:
+      label: "<span color='#89b4fa'>{icon}</span>"
+      label_alt: "Items {items_count}"
+      icons:
+        bin_empty: "\udb82\ude7a"
+        bin_filled: "\udb82\ude79"
+      callbacks:
+        on_left: "open_bin"
+        on_right: "toggle_label"
+        on_middle: "empty_bin"
+      label_shadow:
+        enabled: true
+        color: "black"
+        radius: 3
+        offset: [1, 1]
+
+  # task_view:
+  #   type: "yasb.custom.CustomWidget"
+  #   options:
+  #     label: "<span>\ue62a</span>"
+  #     label_alt: "<span>\ue62a</span>"
+  #     class_name: "task-view-widget"
+  #     callbacks:
+  #       on_left: "exec explorer.exe shell:::{3080F90E-D7AD-11D9-BD98-0000947B0257}"
+  #       on_middle: "do_nothing"
+  #       on_right: "do_nothing"
+
+  home:
+      type: "yasb.home.HomeWidget"
+      options:
+        label: "<span>\ue62a</span>"
+        system_menu: true
+        power_menu: true
+        blur: true
+        border_color: "system"
+        round_corners_type: "normal"
+        menu_labels:
+          about: "\ue66A  About This PC"
+          system: "\uF423  System Settings"
+          task_manager: "\uf437  Task Manager"
+          hibernate: "\uf28e  Hibernate"
+          sleep: "\u23fe  Sleep"
+          restart: "\uead2  Restart"
+          shutdown: "\uf011  Shutdown"
+          lock: "\uea75  Lock"
+          logout: "\udb80\udf43  Logout"
+        menu_list:
+          - { title: "\uE617  User Home", path: "~" }
+          - { title: "\udb80\udd20  Download", path: "~\\Downloads" }
+          - { title: "\udb80\ude1a  Documents", path: "~\\Documents" }
+          - { title: "\uf03e  Pictures", path: "~\\Pictures" }
+
+  windows_workspaces:
+      type: "yasb.windows_desktops.WorkspaceWidget"
+      options:
+        label_workspace_btn: "\udb81\udc3d"
+        label_workspace_active_btn: "\udb81\udc3e"
+        btn_shadow:
+          enabled: true
+          color: "black"
+          radius: 3
+          offset: [ 1, 1 ]
+
+  weather:
+    type: "yasb.weather.WeatherWidget"
+    options:
+      label: "<span>{icon}</span> {temp}"
+      label_alt: "<span>{icon}</span> {location}: {temp}, Min {min_temp}, Max {max_temp}, Wind {wind}"
+      api_key: "3bf4cf9a7c3f40d6b31174128242807" # Get your free API key from https://www.weatherapi.com/
+      update_interval: 600 # Update interval in seconds, Min 600 seconds
+      hide_decimal: true
+      location: "Sochi" # You can use "USA Los Angeles 90006" {COUNTRY CITY ZIP_CODE}, or just city.
+      callbacks:
+        on_left: "toggle_card"
+        on_middle: "toggle_label"
+        on_right: "exec cmd.exe /c start msnweather:"
+      icons:
+        sunnyDay: "\ue30d"
+        clearNight: "\ue32b"
+        cloudyDay: "\ue312"
+        cloudyNight: "\ue311"
+        rainyDay: "\ue308"
+        rainyNight: "\ue333"
+        snowyDay: "\ue30a"
+        snowyNight: "\ue335"
+        blizzardDay: "\udb83\udf36"
+        blizzardNight: "\udb83\udf36"
+        foggyDay: "\ue303"
+        foggyNight: "\ue346"
+        thunderstormDay: "\ue30f"
+        thunderstormNight: "\ue338"
+        default: "\uebaa"
+      weather_card:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "system"
+        alignment: "center"
+        direction: "down"
+        icon_size: 64
+        show_hourly_forecast: true # Set to False to disable hourly forecast
+        time_format: "24h" # can be 12h or 24h
+        hourly_point_spacing: 76
+        hourly_icon_size: 32 # better to set 16, 32 or 64 for better quality
+        icon_smoothing: true # should be true for smoother icon or false for sharper icon if using 16, 32 or 64 for hourly_icon_size
+        temp_line_width: 3 # can be 0 to hide the temperature line
+
+  taskbar:
+      type: "yasb.taskbar.TaskbarWidget"
+      options:
+        icon_size: 16
+        animation:
+          enabled: true
+        preview:
+          enabled: true
+          width: 250
+          delay: 400
+          padding: 12
+        callbacks:
+          on_middle: "close_app"
+
+  media:
+      type: "yasb.media.MediaWidget"
+      options:
+        label: "<span>\udb80\udf87</span> {title}"
+        label_alt: "<span>\udb80\udf87</span> {title} - {artist}"
+        hide_empty: true
+        callbacks:
+          on_left: "toggle_media_menu"
+          on_middle: "do_nothing"
+          on_right: "toggle_label"
+        max_field_size:
+          label: 45
+          label_alt: 80
+        show_thumbnail: false
+        controls_only: false
+        controls_left: false
+        thumbnail_alpha: 80
+        thumbnail_padding: 8
+        thumbnail_corner_radius: 16
+        icons:
+          prev_track: "\udb81\udcae"
+          next_track: "\udb81\udcad"
+          play: "\udb81\udc0a"
+          pause: "\udb80\udfe4"
+        media_menu:
+          blur: true
+          round_corners: true
+          round_corners_type: "normal"
+          alignment: "right"
+          direction: "down"
+          offset_top: 6
+          offset_left: 10
+          thumbnail_corner_radius: 8
+          thumbnail_size: 120
+          max_title_size: 80
+          max_artist_size: 20
+          show_source: true
+        media_menu_icons:
+          play: "\ue768"
+          pause: "\ue769"
+          prev_track: "\ue892"
+          next_track: "\ue893"
+        label_shadow:
+          enabled: true
+          color: "black"
+          radius: 3
+          offset: [1, 1]
+
+  clock:
+    type: "yasb.clock.ClockWidget"
+    options:
+      label: "{%a %d %b %H:%M}"
+      label_alt: "{%A, %d %B %Y, %H:%M}"
+      locale: "ru_RU" # Langugae for date, you can set your own, example fr_FR
+      #timezones: ["Europe/Warsaw", "America/New_York", "America/Los_Angeles"] #Looking up time zone info from registry
+      timezones: ["Moscow"]
+      callbacks:
+        on_middle: "next_timezone"
+        on_right: "exec cmd.exe /c start ms-clock:"
+      calendar:
+        blur: True
+        round_corners: True
+        round_corners_type: "normal"
+        border_color: "System"
+        alignment: "center"
+        direction: "down"
+        show_holidays: true
+        show_week_numbers: true
+        country_code: "RU"
+        holiday_color: "#FF6464"
+
+  cpu:
+      type: "yasb.cpu.CpuWidget"
+      options:
+        label: "<span>\ueea1</span> {info[percent][total]}%"
+        label_alt: "<span>\ueea1</span> {info[histograms][cpu_percent]}"
+        update_interval: 1000
+        histogram_icons:
+          - "\u2581"  # 0%
+          - "\u2581"  # 10%
+          - "\u2582"  # 20%
+          - "\u2583"  # 30%
+          - "\u2584"  # 40%
+          - "\u2585"  # 50%
+          - "\u2586"  # 60%
+          - "\u2587"  # 70%
+          - "\u2588"  # 80%+
+        histogram_num_columns: 8
+        callbacks:
+          on_left: "do_nothing"
+          on_middle: "exec cmd /c Taskmgr"
+          on_right: "toggle_label"
+        container_padding:
+          top: 0
+          left: 0
+          bottom: 0
+          right: 0
+        label_shadow:
+          enabled: false
+          color: "black"
+          radius: 5
+          offset: [ 0, 0 ]
+
+  gpu:
+      type: "yasb.gpu.GpuWidget"
+      options:
+        label: "<span>\uf4bc</span> {info[temp]}°C"
+        label_alt: "<span>\uf4bc</span> {info[temp]}°C | {info[mem_used]} / {info[mem_total]}"
+        update_interval: 2000
+        gpu_thresholds:
+          low: 25
+          medium: 50
+          high: 90
+        histogram_icons:
+          - "\u2581"  # 0%
+          - "\u2581"  # 10%
+          - "\u2582"  # 20%
+          - "\u2583"  # 30%
+          - "\u2584"  # 40%
+          - "\u2585"  # 50%
+          - "\u2586"  # 60%
+          - "\u2587"  # 70%
+          - "\u2588"  # 80%+
+        histogram_num_columns: 8
+        callbacks:
+          on_left: "do_nothing"
+          on_middle: "exec cmd /c Taskmgr"
+          on_right: "toggle_label"
+
+  memory:
+      type: "yasb.memory.MemoryWidget"
+      options:
+        label: "<span>\uefc5</span> {virtual_mem_used}"
+        label_alt: "<span>\uf4bc</span> VIRT: {virtual_mem_percent}% SWAP: {swap_mem_percent}%"
+        update_interval: 5000
+        callbacks:
+          on_left: "do_nothing"
+          on_middle: "exec cmd /c Taskmgr"
+          on_right: "toggle_label"
+        memory_thresholds:
+          low: 25
+          medium: 50
+          high: 90
+        histogram_icons:
+          - "\u2581"  # 0%
+          - "\u2581"  # 10%
+          - "\u2582"  # 20%
+          - "\u2583"  # 30%
+          - "\u2584"  # 40%
+          - "\u2585"  # 50%
+          - "\u2586"  # 60%
+          - "\u2587"  # 70%
+          - "\u2588"  # 80%+
+        label_shadow:
+          enabled: true
+          color: "black"
+          radius: 3
+          offset: [ 1, 1 ]
+
+  traffic:
+    type: "yasb.traffic.TrafficWidget"
+    options:
+      label: "<span>\udb83\udc9d</span>"
+      label_alt: "<span>\udb83\udc9d</span> \ueab4 {download_speed} | \ueab7 {upload_speed}"
+      update_interval: 1000
+      menu:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "system"
+        alignment: "center"
+        direction: "down"
+      callbacks:
+        on_left: "toggle_menu"
+        on_middle: "toggle_label"
+        on_right: "exec cmd.exe /c start ms-settings:network-status"
+
+  volume:
+      type: "yasb.volume.VolumeWidget"
+      options:
+        label: "<span>{icon}</span> {level}"
+        label_alt: "{volume}"
+        mute_text: "Mute"
+        volume_icons:
+          - "\ue74f"  # Icon for muted
+          - "\ue992"  # Icon for 0-10% volume
+          - "\ue993"  # Icon for 11-30% volume
+          - "\ue994"  # Icon for 31-60% volume
+          - "\ue995"  # Icon for 61-100% volume
+        callbacks:
+          on_left: "toggle_volume_menu"
+          on_middle: "exec cmd.exe /c start ms-settings:sound"
+          on_right: "toggle_mute"
+        audio_menu:
+          blur: true
+          round_corners: true
+          round_corners_type: "normal"
+          border_color: "system"
+          alignment: "center"
+          direction: "down"
+
+  microphone:
+      type: "yasb.microphone.MicrophoneWidget"
+      options:
+        label: "<span>{icon}</span> {level}"
+        label_alt: "<span>{icon}</span>"
+        mute_text: "Mute"
+        icons:
+          normal: "\ue720"
+          muted: "\uf12e"
+        mic_menu:
+          blur: true
+          round_corners: true
+          round_corners_type: "normal"
+          border_color: "system"
+          alignment: "right"
+          direction: "down"
+        callbacks:
+          on_left: "toggle_mic_menu"
+          on_middle: "exec cmd.exe /c start ms-settings:sound"
+          on_right: "toggle_mute"
+        label_shadow:
+          enabled: true
+          color: "black"
+          radius: 3
+          offset: [ 1, 1 ]
+
+  disk:
+      type: "yasb.disk.DiskWidget"
+      options:
+        label: "<span>\uf473</span> Disks"
+        label_alt: "<span>\uf473</span> {volume_label} {space[used][gb]} / {space[total][gb]}"
+        volume_label: "C"
+        decimal_display: 1
+        update_interval: 60
+        group_label:
+          volume_labels: ["C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"] 
+          show_label_name: true
+          blur: true
+          round_corners: true
+          round_corners_type: "normal"
+          border_color: "system"
+          alignment: "center"
+          direction: "down"
+        callbacks:
+          on_left: "toggle_group"
+          on_middle: "do_nothing"
+          on_right: "toggle_label"
+        disk_thresholds:
+          low: 25
+          medium: 50
+          high: 90
+
+  apps:
+      type: "yasb.applications.ApplicationsWidget"
+      options:
+        label: "{data}"
+        app_list:
+          # - { icon: "\uf0a2", launch: "notification_center" }
+          # - { icon: "\ueb51", launch: "quick_settings" }
+          - { icon: "\uf46a", launch: "cmd /c start ms-settings:windowsupdate" }
+          # - { icon: "\uf422", launch: "search" }
+          - { icon: "\ueb03", launch: "cmd /c Taskmgr", name: "Task Manager" }
+          - { icon: "\uf489", launch: "wt", name: "Windows Terminal" }
+          - { icon: "\udb82\ude1e", launch: "cmd /c code", name: "VS Code" }
+          - { icon: "\uf1b6", launch: "C:/Program Files (x86)/Steam/Steam.exe", name: "Steam" }
+        container_padding:
+          top: 0
+          left: 8
+          bottom: 0
+          right: 8
+
+  power_menu:
+      type: "yasb.power_menu.PowerMenuWidget"
+      options:
+        label: "\ue7e8"
+        uptime: true
+        blur: false
+        blur_background: true
+        animation_duration: 300  # Milliseconds
+        button_row: 3  # Number of buttons in row, min 1 max 5
+        buttons:
+          lock: ["\uea75", "Lock"]
+          signout: ["\udb80\udf43", "Sign out"]
+          shutdown: ["\uf011", "Shut Down"]
+          restart: ["\uead2", "Restart"]
+          hibernate: ["\uf28e", "Hibernate"]
+          cancel: ["\udb81\udf3a", "Cancel"]
+  wifi:
+    type: "yasb.wifi.WifiWidget"
+    options:
+      label: "<span>{wifi_icon}</span>"
+      label_alt: "{wifi_name} {wifi_strength}%"
+      update_interval: 5000
+      callbacks:
+        on_left: "toggle_menu"
+        on_middle: "exec cmd.exe /c start ms-settings:network"
+        on_right: "toggle_label"
+      ethernet_label: "<span>{wifi_icon}</span>"
+      ethernet_label_alt: "<span>{wifi_icon}</span>{ip_addr}"
+      ethernet_icon: "\ueba9"
+      get_exact_wifi_strength: false
+      wifi_icons:
+        [
+          "\udb82\udd2e",
+          "\udb82\udd1f",
+          "\udb82\udd22",
+          "\udb82\udd25",
+          "\udb82\udd28",
+        ]
+      label_shadow:
+        enabled: true
+        color: "black"
+        radius: 3
+        offset: [1, 1]
+      menu_config:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "system"  # Исправлено с "System" на "system", чтобы меню не ломалось
+        alignment: "right"
+        direction: "down"
+        offset_top: 6
+        offset_left: 0
+        wifi_icons_secured: ["\ue670", "\ue671", "\ue672", "\ue673"]
+        wifi_icons_unsecured: ["\uec3c", "\uec3d", "\uec3e", "\uec3f"]       
